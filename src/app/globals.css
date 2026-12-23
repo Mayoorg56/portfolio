@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-gold-100: #f8f2e4;
+  --color-gold-200: #efe2c4;
+  --color-gold-300: #e2cb9a;
+  --color-gold-400: #d4b475;
+  --color-gold-500: #c5a059;
+  --color-gold-600: #9a7838;
+  --color-gold-700: #7c5e27;
+}
+
+:root {
+  --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --surface-bg: #faf9f6;
+  --surface-card: rgba(255, 255, 255, 0.92);
+  --surface-border: rgba(24, 24, 27, 0.1);
+}
+
+.dark {
+  --surface-bg: #09090b;
+  --surface-card: rgba(17, 17, 21, 0.92);
+  --surface-border: rgba(255, 255, 255, 0.09);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--surface-bg);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.glass-panel {
+  background: var(--surface-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--surface-border);
+}
